@@ -3,23 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="洛阳绿潮环保科技过滤器三维模型库，按类别和规格查看篮式及 Y 型过滤器。">
+  <meta name="description" content="洛阳绿潮环保科技项目三维模型库，按类别、规格和清单序号查看过滤器及工艺阀门。">
   <meta name="theme-color" content="#122330">
   <meta name="robots" content="noindex,nofollow">
-  <title>过滤器 3D 模型库 · 洛阳绿潮</title>
-  <link rel="stylesheet" href="styles.css">
+  <title>项目 3D 模型库 · 洛阳绿潮</title>
+  <link rel="stylesheet" href="styles.css?v=2">
   <script defer src="vendor/three.min.js"></script>
   <script defer src="vendor/three-addons.js"></script>
-  <script defer src="catalog-data.js"></script>
+  <script defer src="catalog-data.js?v=2"></script>
   <script defer src="viewer.js"></script>
-  <script defer src="catalog.js"></script>
+  <script defer src="catalog.js?v=2"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="masthead-inner">
       <div class="identity">
         <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div><p class="brand-name">洛阳绿潮环保科技</p><h1>过滤器 3D 模型库</h1></div>
+        <div><p class="brand-name">洛阳绿潮环保科技</p><h1>项目 3D 模型库</h1></div>
       </div>
       <span class="catalog-count" id="catalog-count"></span>
     </div>
@@ -30,10 +30,21 @@
       <div class="navigation-head">
         <h2>型号目录</h2>
       </div>
-      <nav id="family-list" class="family-list" aria-label="过滤器类别"></nav>
-      <div class="spec-nav">
-        <h3>规格<span id="family-count"></span></h3>
-        <div id="spec-list" class="spec-list" aria-label="公称口径和压力等级"></div>
+      <nav id="group-list" class="group-list" aria-label="图纸分组"></nav>
+      <div class="item-search" role="search">
+        <label for="item-query">按清单序号查找</label>
+        <input id="item-query" type="search" placeholder="输入 Item 编号" autocomplete="off" spellcheck="false">
+      </div>
+      <div id="browse-models">
+        <nav id="family-list" class="family-list" aria-label="设备类别"></nav>
+        <div class="spec-nav">
+          <h3>规格<span id="family-count"></span></h3>
+          <div id="spec-list" class="spec-list" aria-label="公称口径和压力等级"></div>
+        </div>
+      </div>
+      <div id="item-results" class="spec-nav" hidden>
+        <h3>清单匹配<span id="item-result-count" aria-live="polite"></span></h3>
+        <div id="item-result-list" class="item-result-list" aria-label="清单搜索结果"></div>
       </div>
     </aside>
 
@@ -41,7 +52,7 @@
       <div class="model-heading">
         <div>
           <p id="model-overline" class="model-overline"></p>
-          <h2 id="model-title">过滤器 3D 模型</h2>
+          <h2 id="model-title">设备 3D 模型</h2>
         </div>
         <span id="connection-chip" class="connection-chip" hidden></span>
       </div>
@@ -90,6 +101,10 @@
         <h3>图纸依据</h3>
         <p id="source-page"></p>
         <p id="source-items" class="source-items"></p>
+        <details id="source-item-details" class="source-items" hidden>
+          <summary id="source-item-summary"></summary>
+          <p id="source-item-all"></p>
+        </details>
       </div>
       <ul id="source-notes" class="source-notes"></ul>
     </aside>

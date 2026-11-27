@@ -3,16 +3,21 @@
 
   const get = id => document.getElementById(id);
   const data = window.FILTER_CATALOG;
+  const groupList = get("group-list");
   const familyList = get("family-list");
   const specList = get("spec-list");
+  const itemQuery = get("item-query");
+  const resultList = get("item-result-list");
   const viewerMessage = get("viewer-message");
   const modelControls = [...document.querySelectorAll("[data-mode], .camera-tools button")];
   const requests = new Map();
   const cache = new Map();
   const remembered = new Map();
+  const rememberedGroup = new Map();
   let viewer;
   let viewerAvailable = true;
   let activeModel;
+  let renderedGroup;
   let renderedFamily;
   let activeLoad = 0;
 
@@ -45,7 +50,37 @@
     }
 
     get("catalog-count").textContent = `${data.families.length} 类 · ${data.models.length} 个规格`;
-    const families = data.families.map(family => {
+    const groups = data.groups.map(group => {
+      const button = make("button", "", group.name);
+      button.type = "button";
+      button.dataset.group = group.id;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        clearItemSearch();
+        const first = rememberedGroup.get(group.id) || data.models.find(model => model.group === group.id);
+        if (first) select(first);
+      });
+      return button;
+    });
+    groupList.replaceChildren(...groups);
+    enableArrowNavigation(groupList);
+    enableArrowNavigation(familyList);
+    enableArrowNavigation(specList);
+    enableArrowNavigation(resultList);
+    itemQuery.addEventListener("input", showItemResults);
+    itemQuery.addEventListener("keydown", event => {
+      if (event.key === "Escape") clearItemSearch();
+      if (event.key === "Enter") resultList.querySelector("button")?.click();
+      if (event.key === "ArrowDown" && !get("item-results").hidden) {
+        resultList.querySelector("button")?.focus();
+      }
+    });
+    window.addEventListener("hashchange", loadSelection);
+    loadSelection();
+  }
+
+  function showFamilies(group) {
+    const families = data.families.filter(family => family.group === group).map(family => {
       const count = data.models.filter(model => model.family === family.id).length;
       const button = make("button");
       button.type = "button";
@@ -60,10 +95,52 @@
       return button;
     });
     familyList.replaceChildren(...families);
-    enableArrowNavigation(familyList);
-    enableArrowNavigation(specList);
-    window.addEventListener("hashchange", loadSelection);
-    loadSelection();
+  }
+
+  function normalizeItem(value) {
+    return String(value).normalize("NFKC").trim().toUpperCase().replace(/[\s_\-]/g, "");
+  }
+
+  function clearItemSearch() {
+    itemQuery.value = "";
+    showItemResults();
+  }
+
+  function showItemResults() {
+    const query = normalizeItem(itemQuery.value);
+    get("browse-models").hidden = Boolean(query);
+    get("item-results").hidden = !query;
+    if (!query) {
+      resultList.replaceChildren();
+      return;
+    }
+
+    const matches = [];
+    for (const model of data.models) {
+      const ids = (Array.isArray(model.items) ? model.items : []).map(String);
+      const exact = ids.find(id => normalizeItem(id) === query);
+      const partial = exact || ids.find(id => normalizeItem(id).includes(query));
+      if (partial) matches.push({model, item:partial, exact:Boolean(exact)});
+    }
+    matches.sort((a, b) => Number(b.exact) - Number(a.exact));
+    get("item-result-count").textContent = `${matches.length} 个规格`;
+    if (!matches.length) {
+      resultList.replaceChildren(make("p", "search-empty", "没有匹配的清单号"));
+      return;
+    }
+    resultList.replaceChildren(...matches.map(({model, item}) => {
+      const button = make("button");
+      button.type = "button";
+      button.dataset.model = model.id;
+      button.append(make("span", "result-item", item));
+      button.append(make("span", "result-model", `${model.name} · ${model.nps} · ${readPressure(model.class)}`));
+      button.addEventListener("click", () => {
+        clearItemSearch();
+        select(model);
+        get("model-title").scrollIntoView({block:"nearest"});
+      });
+      return button;
+    }));
   }
 
   function enableArrowNavigation(list) {
@@ -90,12 +167,20 @@
     if (activeModel?.id === model.id) return;
     activeModel = model;
     remembered.set(model.family, model);
+    rememberedGroup.set(model.group, model);
     if (recordHistory && location.hash !== `#${model.id}`) location.hash = model.id;
     showSelection(model);
     showModel(model);
   }
 
   function showSelection(model) {
+    if (renderedGroup !== model.group) {
+      showFamilies(model.group);
+      renderedGroup = model.group;
+    }
+    groupList.querySelectorAll("button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.group === model.group));
+    });
     familyList.querySelectorAll("button").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.family === model.family));
     });
@@ -106,7 +191,12 @@
         const button = make("button");
         button.type = "button";
         button.dataset.model = entry.id;
-        button.append(make("span", "", entry.nps), make("span", "spec-class", readPressure(entry.class)));
+        const duplicated = models.some(other => other.id !== entry.id && other.nps === entry.nps && other.class === entry.class);
+        const detail = duplicated ? `第 ${entry.page} 页` : (model.group === "process" ? entry.connection : "");
+        const spec = make("span", "spec-nps", entry.nps);
+        if (detail) spec.append(make("small", "spec-variant", detail));
+        button.append(spec, make("span", "spec-class", readPressure(entry.class)));
+        button.title = [entry.name, entry.material, entry.connection, `图纸第 ${entry.page} 页`].filter(Boolean).join(" · ");
         button.addEventListener("click", () => select(entry));
         return button;
       }));
@@ -125,7 +215,7 @@
     connection.hidden = !model.connection;
 
     const summary = get("selection-summary");
-    summary.textContent = [model.nps, pressure, model.connection].filter(Boolean).join(" · ");
+    summary.textContent = [model.nps, pressure, model.connection, model.material].filter(Boolean).join(" · ");
     summary.hidden = false;
     const dimensions = (model.dimensions || []).map(dimension => {
       const row = make("div");
@@ -136,13 +226,20 @@
     get("dimension-list").replaceChildren(...dimensions);
 
     get("source-section").hidden = !model.page;
-    get("source-page").textContent = model.page ? `总装图第 ${model.page} 页` : "";
-    const itemText = Array.isArray(model.items) ? model.items.join(" / ") : model.items;
-    get("source-items").textContent = itemText ? `图纸 Item ${itemText}` : "";
+    get("source-page").textContent = model.page ? `${model.sourceDocument || "总装图"}第 ${model.page} 页` : "";
+    const itemIds = Array.isArray(model.items) ? model.items : [];
+    const itemText = itemIds.join(" / ");
+    const manyItems = itemIds.length > 14;
+    get("source-items").textContent = itemText && !manyItems ? `图纸 Item ${itemText}` : "";
+    const itemDetails = get("source-item-details");
+    itemDetails.hidden = !manyItems;
+    itemDetails.open = false;
+    get("source-item-summary").textContent = manyItems ? `查看 ${itemIds.length} 个图纸 Item` : "";
+    get("source-item-all").textContent = manyItems ? itemText : "";
     const notes = Array.isArray(model.sourceNotes) ? model.sourceNotes : [model.sourceNotes];
     get("source-notes").replaceChildren(...notes.filter(Boolean).map(note => make("li", "", note)));
 
-    get("flow-label").textContent = { right: "流向从左至右", left: "流向从右至左" }[model.flow] || model.flow || "";
+    get("flow-label").textContent = { right: "流向从左至右", left: "流向从右至左", bidirectional: "图纸未标流向" }[model.flow] || "";
   }
 
   function requestAsset(model) {
