@@ -192,7 +192,7 @@
         button.type = "button";
         button.dataset.model = entry.id;
         const duplicated = models.some(other => other.id !== entry.id && other.nps === entry.nps && other.class === entry.class);
-        const detail = duplicated ? `第 ${entry.page} 页` : (model.group === "process" ? entry.connection : "");
+        const detail = duplicated ? `第 ${entry.page} 页` : (model.group !== "filters" ? entry.connection : "");
         const spec = make("span", "spec-nps", entry.nps);
         if (detail) spec.append(make("small", "spec-variant", detail));
         button.append(spec, make("span", "spec-class", readPressure(entry.class)));

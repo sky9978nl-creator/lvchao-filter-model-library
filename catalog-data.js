@@ -7,6 +7,10 @@ window.FILTER_CATALOG = {
     {
       "id": "process",
       "name": "工艺阀门"
+    },
+    {
+      "id": "mov",
+      "name": "MOV 阀"
     }
   ],
   "families": [
@@ -57,6 +61,18 @@ window.FILTER_CATALOG = {
       "name": "止回阀",
       "description": "升降式及旋启式止回阀",
       "group": "process"
+    },
+    {
+      "id": "mov-rtj",
+      "name": "电动球阀 · RTJ",
+      "description": "Q947F 固定球阀及 Q941F 浮动球阀",
+      "group": "mov"
+    },
+    {
+      "id": "mov-rf",
+      "name": "电动球阀 · RF",
+      "description": "Q941F 浮动球阀",
+      "group": "mov"
     }
   ],
   "models": [
@@ -2928,6 +2944,804 @@ window.FILTER_CATALOG = {
       "asset": "models/v19-r01.js",
       "sourceNotes": "保留阀瓣、摇杆和销轴。外形及其他未标尺寸按图示结构估算。",
       "flow": "left",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m01-r01",
+      "group": "mov",
+      "family": "mov-rtj",
+      "name": "Q947F 电动固定球阀",
+      "nps": "2″",
+      "npsValue": 2,
+      "class": 2500,
+      "connection": "RTJ",
+      "page": 1,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "26"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "454"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "235"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "171.4"
+        },
+        {
+          "key": "R",
+          "label": "密封面外径",
+          "value": "133"
+        },
+        {
+          "key": "P",
+          "label": "RTJ 槽节径",
+          "value": "101.6"
+        },
+        {
+          "key": "E",
+          "label": "RTJ 槽深",
+          "value": "7.92"
+        },
+        {
+          "key": "F",
+          "label": "RTJ 槽口宽度",
+          "value": "11.91"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "50.8"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "8 × Ø28.5"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "220 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "309"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "430"
+        }
+      ],
+      "asset": "models/m01-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m02-r01",
+      "group": "mov",
+      "family": "mov-rtj",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "¾″",
+      "npsValue": 0.75,
+      "class": 2500,
+      "connection": "RTJ",
+      "page": 2,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "33",
+        "36"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "273"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "140"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "95.2"
+        },
+        {
+          "key": "R",
+          "label": "密封面外径",
+          "value": "73.2"
+        },
+        {
+          "key": "P",
+          "label": "RTJ 槽节径",
+          "value": "50.8"
+        },
+        {
+          "key": "E",
+          "label": "RTJ 槽深",
+          "value": "6.35"
+        },
+        {
+          "key": "F",
+          "label": "RTJ 槽口宽度",
+          "value": "8.74"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "31.8"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø22.5"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "123 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "309"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "430"
+        }
+      ],
+      "asset": "models/m02-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m03-r01",
+      "group": "mov",
+      "family": "mov-rtj",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "½″",
+      "npsValue": 0.5,
+      "class": 1500,
+      "connection": "RTJ",
+      "page": 3,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "13"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "216"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "121"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "82.6"
+        },
+        {
+          "key": "R",
+          "label": "密封面外径",
+          "value": "60.5"
+        },
+        {
+          "key": "P",
+          "label": "RTJ 槽节径",
+          "value": "39.67"
+        },
+        {
+          "key": "E",
+          "label": "RTJ 槽深",
+          "value": "6.35"
+        },
+        {
+          "key": "F",
+          "label": "RTJ 槽口宽度",
+          "value": "8.74"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "22.4"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø22.5"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "98 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m03-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m04-r01",
+      "group": "mov",
+      "family": "mov-rtj",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "½″",
+      "npsValue": 0.5,
+      "class": 900,
+      "connection": "RTJ",
+      "page": 4,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "21",
+        "24",
+        "25"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "216"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "121"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "82.6"
+        },
+        {
+          "key": "R",
+          "label": "密封面外径",
+          "value": "60.5"
+        },
+        {
+          "key": "P",
+          "label": "RTJ 槽节径",
+          "value": "39.67"
+        },
+        {
+          "key": "E",
+          "label": "RTJ 槽深",
+          "value": "6.35"
+        },
+        {
+          "key": "F",
+          "label": "RTJ 槽口宽度",
+          "value": "8.74"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "22.4"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø22.5"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "98 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m04-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m05-r01",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "½″",
+      "npsValue": 0.5,
+      "class": 600,
+      "connection": "RF",
+      "page": 5,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "32",
+        "34",
+        "37"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "165"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "95"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "66.5"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "35.1"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "14.2"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "6.4"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø16"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "85 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m05-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m05-r02",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "1″",
+      "npsValue": 1,
+      "class": 600,
+      "connection": "RF",
+      "page": 5,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "5"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "216"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "124"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "88.9"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "50.8"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "17.5"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "6.4"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø19"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "100 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m05-r02.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m06-r01",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "½″",
+      "npsValue": 0.5,
+      "class": 150,
+      "connection": "RF",
+      "page": 6,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "2",
+        "4",
+        "6",
+        "11",
+        "12",
+        "14",
+        "17",
+        "19",
+        "22",
+        "23",
+        "29",
+        "35"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "108"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "89"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "60.5"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "35.1"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "7.9"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø16"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "85 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m06-r01.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m06-r02",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "¾″",
+      "npsValue": 0.75,
+      "class": 150,
+      "connection": "RF",
+      "page": 6,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "1",
+        "3",
+        "7",
+        "8",
+        "9",
+        "10",
+        "27"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "117"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "99"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "69.8"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "42.9"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "8.6"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø16"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "95 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m06-r02.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m06-r03",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "1″",
+      "npsValue": 1,
+      "class": 150,
+      "connection": "RF",
+      "page": 6,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "16",
+        "18",
+        "20",
+        "28",
+        "30",
+        "31"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "127"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "108"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "79.2"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "50.8"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "9.7"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø15"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "100 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m06-r03.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。"
+      ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "m06-r04",
+      "group": "mov",
+      "family": "mov-rf",
+      "name": "Q941F 电动浮动球阀",
+      "nps": "1½″",
+      "npsValue": 1.5,
+      "class": 600,
+      "connection": "RF",
+      "page": 6,
+      "sourceDocument": "MOV 阀总装图",
+      "items": [
+        "15"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "阀体端面间距",
+          "value": "165"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "127"
+        },
+        {
+          "key": "K",
+          "label": "螺栓孔中心圆直径",
+          "value": "98.6"
+        },
+        {
+          "key": "R",
+          "label": "RF 突面直径",
+          "value": "73"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "12.7"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        },
+        {
+          "key": "n-Z",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø19"
+        },
+        {
+          "key": "H",
+          "label": "主管中心至执行器安装面",
+          "value": "120 ± 10"
+        },
+        {
+          "key": "H1",
+          "label": "执行器高度",
+          "value": "269"
+        },
+        {
+          "key": "W",
+          "label": "执行器总宽度",
+          "value": "400"
+        }
+      ],
+      "asset": "models/m06-r04.js",
+      "sourceNotes": [
+        "执行器及未标注的细部按总装图外形示意建模。",
+        "第 6 页 Item 15 的规格表标 600LB，图签标 CL150。模型压力等级按该 Item 表列 CL600 暂归类。"
+      ],
+      "flow": "bidirectional",
       "defaultView": "iso"
     }
   ]
