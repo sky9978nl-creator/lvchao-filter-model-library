@@ -217,6 +217,10 @@
     const summary = get("selection-summary");
     summary.textContent = [model.nps, pressure, model.connection, model.material].filter(Boolean).join(" · ");
     summary.hidden = false;
+    const stepDownload = get("step-download");
+    stepDownload.hidden = !model.step;
+    if (model.step) stepDownload.href = model.step;
+    else stepDownload.removeAttribute("href");
     const dimensions = (model.dimensions || []).map(dimension => {
       const row = make("div");
       const title = dimension.key ? `${dimension.key} · ${dimension.label}` : dimension.label;

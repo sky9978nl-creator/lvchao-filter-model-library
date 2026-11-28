@@ -34,7 +34,7 @@ h1 { font-size: clamp(1.22rem, 2.1vw, 1.62rem); font-weight: 720; line-height: 1
 .navigation { padding: 16px 12px 13px; }
 .navigation-head { padding: 0 6px 12px; }
 .navigation-head h2, .panel-heading h2, .panel-heading h3 { font-size: .98rem; font-weight: 730; }
-.group-list { display: grid; grid-auto-columns: minmax(0,1fr); grid-auto-flow: column; gap: 3px; padding: 3px; background: #eef3f5; border: 1px solid #dfe8ed; border-radius: 8px; }
+.group-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; padding: 3px; background: #eef3f5; border: 1px solid #dfe8ed; border-radius: 8px; }
 .group-list button { border: 0; background: transparent; border-radius: 5px; text-align: center; font-size: .82rem; padding: 8px 2px; white-space: nowrap; font-weight: 650; }
 .group-list button:hover { background: #e0ecef; }
 .group-list button[aria-pressed="true"] { background: white; color: var(--accent); box-shadow: 0 1px 3px #172f3d1a; }
@@ -101,6 +101,8 @@ h1 { font-size: clamp(1.22rem, 2.1vw, 1.62rem); font-weight: 720; line-height: 1
 .details { padding: 16px 14px; min-width: 0; }
 .detail-heading span { color: var(--subtle); font: 600 .76rem var(--mono); }
 .selection-summary { border: 1px solid #c8e3dc; border-radius: 7px; background: #eaf7f2; color: #225a53; padding: 8px 9px; margin-top: 12px; font: 680 .84rem var(--mono); }
+.step-download { color: var(--accent); font-size: .84rem; font-weight: 650; }
+.step-download:not([hidden]) { display: inline-block; margin-top: 10px; text-underline-offset: 3px; }
 .dimension-list { display: grid; margin: 10px 0 0; }
 .dimension-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e6edf0; line-height: 1.4; }
 .dimension-list dt { font-size: .83rem; color: var(--muted); overflow-wrap: anywhere; }
@@ -131,6 +133,7 @@ h1 { font-size: clamp(1.22rem, 2.1vw, 1.62rem); font-weight: 720; line-height: 1
   .navigation { padding: 10px; }
   .navigation-head { padding-bottom: 6px; }
   .item-search { grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 8px; margin-block: 8px; }
+  .group-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .group-list button { padding-block: 6px; }
   .family-list { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px; }
   .family-list button { padding: 8px 6px; min-height: 39px; }

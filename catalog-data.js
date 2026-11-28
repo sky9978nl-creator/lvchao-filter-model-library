@@ -11,6 +11,10 @@ window.FILTER_CATALOG = {
     {
       "id": "mov",
       "name": "MOV 阀"
+    },
+    {
+      "id": "flame",
+      "name": "阻火器"
     }
   ],
   "families": [
@@ -73,6 +77,12 @@ window.FILTER_CATALOG = {
       "name": "电动球阀 · RF",
       "description": "Q941F 浮动球阀",
       "group": "mov"
+    },
+    {
+      "id": "flame-rf",
+      "name": "管道阻火器 · RF",
+      "description": "ZCZHQ-II · 法兰连接，中央阻火网",
+      "group": "flame"
     }
   ],
   "models": [
@@ -3741,6 +3751,216 @@ window.FILTER_CATALOG = {
         "执行器及未标注的细部按总装图外形示意建模。",
         "第 6 页 Item 15 的规格表标 600LB，图签标 CL150。模型压力等级按该 Item 表列 CL600 暂归类。"
       ],
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "a01-r01",
+      "group": "flame",
+      "family": "flame-rf",
+      "name": "ZCZHQ-II 阻火器",
+      "nps": "2″",
+      "npsValue": 2,
+      "class": 150,
+      "connection": "RF",
+      "material": "ASTM A216 WCB",
+      "page": 1,
+      "sourceDocument": "阻火器总装图",
+      "items": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25",
+        "26",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "38",
+        "39"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "连接端面间距",
+          "value": "241 ± 2"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "152"
+        },
+        {
+          "key": "D1",
+          "label": "螺栓孔中心圆直径",
+          "value": "120.6"
+        },
+        {
+          "key": "D2",
+          "label": "RF 突面直径",
+          "value": "91.9"
+        },
+        {
+          "key": "n-Ød",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø19"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "17.5"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        }
+      ],
+      "asset": "models/a01-r01.js",
+      "step": "models/ZCZHQ-II_CL150_NPS2_RF.step",
+      "sourceNotes": "图纸标注阀体为 ASTM A216 WCB、阻火网为 SS316L。未标注的阀体细节和阻火网结构按示意建模。",
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "a01-r02",
+      "group": "flame",
+      "family": "flame-rf",
+      "name": "ZCZHQ-II 阻火器",
+      "nps": "3″",
+      "npsValue": 3,
+      "class": 150,
+      "connection": "RF",
+      "material": "ASTM A216 WCB",
+      "page": 1,
+      "sourceDocument": "阻火器总装图",
+      "items": [
+        "18"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "连接端面间距",
+          "value": "250 ± 2"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "190"
+        },
+        {
+          "key": "D1",
+          "label": "螺栓孔中心圆直径",
+          "value": "152.4"
+        },
+        {
+          "key": "D2",
+          "label": "RF 突面直径",
+          "value": "127"
+        },
+        {
+          "key": "n-Ød",
+          "label": "端部螺栓孔",
+          "value": "4 × Ø19"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "22.4"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        }
+      ],
+      "asset": "models/a01-r02.js",
+      "step": "models/ZCZHQ-II_CL150_NPS3_RF.step",
+      "sourceNotes": "图纸标注阀体为 ASTM A216 WCB、阻火网为 SS316L。未标注的阀体细节和阻火网结构按示意建模。",
+      "flow": "bidirectional",
+      "defaultView": "iso"
+    },
+    {
+      "id": "a01-r03",
+      "group": "flame",
+      "family": "flame-rf",
+      "name": "ZCZHQ-II 阻火器",
+      "nps": "4″",
+      "npsValue": 4,
+      "class": 150,
+      "connection": "RF",
+      "material": "ASTM A216 WCB",
+      "page": 1,
+      "sourceDocument": "阻火器总装图",
+      "items": [
+        "11",
+        "19",
+        "24",
+        "27",
+        "37"
+      ],
+      "dimensions": [
+        {
+          "key": "L",
+          "label": "连接端面间距",
+          "value": "254 ± 2"
+        },
+        {
+          "key": "D",
+          "label": "端法兰外径",
+          "value": "229"
+        },
+        {
+          "key": "D1",
+          "label": "螺栓孔中心圆直径",
+          "value": "190.5"
+        },
+        {
+          "key": "D2",
+          "label": "RF 突面直径",
+          "value": "157.2"
+        },
+        {
+          "key": "n-Ød",
+          "label": "端部螺栓孔",
+          "value": "8 × Ø19"
+        },
+        {
+          "key": "C",
+          "label": "端法兰厚度",
+          "value": "22.4"
+        },
+        {
+          "key": "f",
+          "label": "RF 突面高度",
+          "value": "1.5"
+        }
+      ],
+      "asset": "models/a01-r03.js",
+      "step": "models/ZCZHQ-II_CL150_NPS4_RF.step",
+      "sourceNotes": "图纸标注阀体为 ASTM A216 WCB、阻火网为 SS316L。未标注的阀体细节和阻火网结构按示意建模。",
       "flow": "bidirectional",
       "defaultView": "iso"
     }
